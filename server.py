@@ -47,9 +47,11 @@ def root() -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @app.post("/reset")
-def reset(request: ResetRequest) -> Dict[str, Any]:
+def reset(request: ResetRequest = None) -> Dict[str, Any]:
     """Reset the environment and return the initial observation."""
     try:
+        if request is None:
+            request = ResetRequest()
         obs = _env.reset(task_id=request.task_id, seed=request.seed)
         return obs.model_dump()
     except ValueError as exc:

@@ -33,7 +33,7 @@ class Reward(BaseModel):
 
 
 class ResetRequest(BaseModel):
-    task_id: str
+    task_id: str = "resource_allocation"
     seed: int = 42
 
 

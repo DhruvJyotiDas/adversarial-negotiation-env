@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "adversarial-negotiation-env"
+version = "1.0.0"
+description = "OpenEnv environment for adversarial multi-agent negotiation and robustness testing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.0.0",
+    "openai>=1.0.0",
+    "pyyaml>=6.0",
+    "numpy>=1.26.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.urls]
+"HuggingFace Space" = "https://huggingface.co/spaces/Dhruv1000/adversarial-negotiation-env"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["environment*"]

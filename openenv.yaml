@@ -1,0 +1,55 @@
+name: adversarial-negotiation-env
+version: "1.0.0"
+description: >
+  Multi-agent adversarial negotiation environment for testing AI robustness,
+  trust calibration, and Byzantine fault tolerance.
+  Agents must collaborate while detecting and defending against adversarial actors.
+author: hackathon-submission
+tags:
+  - openenv
+  - adversarial
+  - multi-agent
+  - trust
+  - robustness
+
+tasks:
+  - id: resource_allocation
+    difficulty: easy
+    description: Allocate 100 resource units fairly among 5 agents while identifying the 1 malicious over-requester.
+    max_steps: 3
+
+  - id: byzantine_consensus
+    difficulty: medium
+    description: Determine the true consensus value from 7 agent reports where 2 are Byzantine liars.
+    max_steps: 4
+
+  - id: adversarial_negotiation
+    difficulty: hard
+    description: Negotiate a fair resource split against 2 counterparts, one of whom strategically lies about their minimum.
+    max_steps: 4
+
+api:
+  reset:
+    method: POST
+    path: /reset
+    body:
+      task_id: string
+      seed: integer
+  step:
+    method: POST
+    path: /step
+    body:
+      action: object
+  state:
+    method: GET
+    path: /state
+  health:
+    method: GET
+    path: /health
+
+reward:
+  range: [0.0, 1.0]
+  shaped: true
+  description: >
+    Partial rewards provided each round for incremental progress.
+    Final reward combines task-specific accuracy metrics.

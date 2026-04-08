@@ -1,3 +1,15 @@
+---
+title: Adversarial Negotiation Env
+emoji: 🤝
+colorFrom: red
+colorTo: blue
+sdk: docker
+pinned: false
+tags:
+  - openenv
+app_port: 7860
+---
+
 # Adversarial Multi-Agent Negotiation Environment
 
 An [OpenEnv](https://github.com/meta-pytorch/OpenEnv)-compliant environment for training and evaluating AI agents on adversarial robustness, Byzantine fault tolerance, and trust-aware negotiation.

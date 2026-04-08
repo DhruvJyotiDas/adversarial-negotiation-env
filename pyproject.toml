@@ -9,6 +9,7 @@ description = "OpenEnv environment for adversarial multi-agent negotiation and r
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "openenv-core>=0.2.0",
     "fastapi>=0.110.0",
     "uvicorn[standard]>=0.27.0",
     "pydantic>=2.0.0",
@@ -19,9 +20,12 @@ dependencies = [
     "python-dotenv>=1.0.0",
 ]
 
+[project.scripts]
+serve = "server.app:app"
+
 [project.urls]
 "HuggingFace Space" = "https://huggingface.co/spaces/Dhruv1000/adversarial-negotiation-env"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["environment*"]
+include = ["environment*", "server*"]

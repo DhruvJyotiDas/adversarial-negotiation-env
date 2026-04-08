@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [project.scripts]
-serve = "server.app:app"
+serve = "server.app:main"
 
 [project.urls]
 "HuggingFace Space" = "https://huggingface.co/spaces/Dhruv1000/adversarial-negotiation-env"

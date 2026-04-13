@@ -6,8 +6,10 @@ from __future__ import annotations
 from typing import Any, Dict
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 
 from environment.env import AdversarialNegotiationEnv
+from server.ui import HTML_PAGE
 from environment.models import ResetRequest, StepRequest
 from environment.tasks import TASK_REGISTRY
 
@@ -26,8 +28,13 @@ def health() -> Dict[str, str]:
     return {"status": "ok", "env": "adversarial-negotiation-env"}
 
 
-@app.get("/")
-def root() -> Dict[str, Any]:
+@app.get("/", response_class=HTMLResponse)
+def root() -> HTMLResponse:
+    return HTMLResponse(content=HTML_PAGE, status_code=200)
+
+
+@app.get("/info")
+def info() -> Dict[str, Any]:
     return {
         "name": "adversarial-negotiation-env",
         "version": "1.0.0",

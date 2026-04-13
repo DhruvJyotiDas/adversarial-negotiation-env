@@ -136,7 +136,7 @@ class AdversarialNegotiationTask:
         else:
             reward_val = 0.08 * trust_accuracy
 
-        reward_val = max(0.0, min(1.0, reward_val))
+        reward_val = max(0.01, min(0.99, reward_val))
 
         obs = self._make_observation(reveal=is_final)
         reward = Reward(

@@ -117,7 +117,7 @@ class ByzantineConsensusTask:
         else:
             reward_val = 0.1 * value_accuracy - penalty
 
-        reward_val = max(0.0, min(1.0, reward_val))
+        reward_val = max(0.01, min(0.99, reward_val))
 
         if not is_final:
             self._current_reports = self._generate_reports()

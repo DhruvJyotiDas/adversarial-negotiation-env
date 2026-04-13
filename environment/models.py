@@ -26,7 +26,7 @@ class Action(BaseModel):
 
 
 class Reward(BaseModel):
-    value: float = Field(ge=0.0, le=1.0)
+    value: float = Field(gt=0.0, lt=1.0)
     breakdown: Dict[str, Any] = Field(default_factory=dict)
     done: bool = False
     info: Dict[str, Any] = Field(default_factory=dict)

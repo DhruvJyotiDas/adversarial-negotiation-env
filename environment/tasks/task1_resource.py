@@ -122,7 +122,7 @@ class ResourceAllocationTask:
         else:
             total_reward = partial_reward
 
-        total_reward = max(0.0, min(1.0, total_reward))
+        total_reward = max(0.01, min(0.99, total_reward))
 
         if not is_final:
             self._requests = self._generate_requests()
